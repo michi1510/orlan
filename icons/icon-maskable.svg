@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">  <defs>
+    <linearGradient id="bk-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b30d28"/>
+      <stop offset=".30" stop-color="#d0132f"/>
+      <stop offset=".47" stop-color="#e8607a"/>
+      <stop offset=".64" stop-color="#fdf6f4"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="bk-glow" cx=".5" cy=".24" r=".42">
+      <stop offset="0" stop-color="#ffe680" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffe680" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bk-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".40" stop-color="#000"/>
+      <stop offset=".62" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="bk-lower" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="140">
+      <rect width="100" height="140" fill="url(#bk-fade)"/>
+    </mask>
+    <linearGradient id="bk-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe45c"/>
+      <stop offset="1" stop-color="#f2b705"/>
+    </linearGradient>
+    <g id="bk-ray">
+      <path d="M8 -3.4c6-3 10 3 16 0s10-3 16 0 10 3 16 0 10-3 16 0" fill="none" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M8 3.4c6-3 10 3 16 0s10-3 16 0 10 3 16 0 10-3 16 0" fill="none" stroke="#c8102e" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="bk-wing">
+      <path d="M43.5 29.5C34 21.5 19 18 4 19.5l7 4.2-6 2.3 8.5 3-5.5 2.8 9 2.2-4.6 3.2 9.4 1.2-3.6 3.4 9.2-.4-2 3.2L43.5 40z"/>
+      <path d="M43 33.5C35 28.5 24 26 13 25.5M43 36.5C36 34 28 33 20 33" fill="none" stroke="#c98a00" stroke-width=".7" stroke-linecap="round"/>
+    </g>
+  </defs>
+<defs>
+  <linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf3ef"/><stop offset="1" stop-color="#e3eefa"/></linearGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#14203a" flood-opacity=".18"/></filter>
+</defs>
+<rect width="512" height="512" fill="url(#ibg)"/>
+<g transform="translate(256 262) scale(0.72) translate(-256 -262)">
+  <g transform="rotate(-12 256 340)" filter="url(#sh)">
+    <rect x="122" y="110" width="200" height="280" rx="22" fill="#fff"/>
+    <g fill="#1d2330" transform="translate(167 192) scale(1.1)"><circle cx="50" cy="27" r="21"/><circle cx="26" cy="58" r="21"/><circle cx="74" cy="58" r="21"/><circle cx="50" cy="52" r="12"/><path d="M46 58c0 18-5 29-13 38h34c-8-9-13-20-13-38z"/></g>
+    <text x="142" y="160" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="40" fill="#1d2330">A</text>
+    <g fill="#1d2330" transform="translate(143 168) scale(.26)"><circle cx="50" cy="27" r="21"/><circle cx="26" cy="58" r="21"/><circle cx="74" cy="58" r="21"/><circle cx="50" cy="52" r="12"/><path d="M46 58c0 18-5 29-13 38h34c-8-9-13-20-13-38z"/></g>
+  </g>
+  <g transform="rotate(9 256 340)" filter="url(#sh)">
+    <rect x="186" y="112" width="200" height="280" rx="22" fill="#fff"/>
+    <svg x="196" y="122" width="180" height="260" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice"><clipPath id="cb"><rect width="100" height="140" rx="7"/></clipPath><g clip-path="url(#cb)">
+    <rect width="100" height="140" fill="url(#bk-grad)"/>
+    <rect width="100" height="140" fill="url(#bk-glow)"/>
+    <!-- Aramäische Hälfte: geflügelte Sonnenscheibe -->
+    <g fill="url(#bk-sun)" stroke="#c98a00" stroke-width=".5" stroke-linejoin="round">
+      <use href="#bk-wing"/>
+      <use href="#bk-wing" transform="translate(100 0) scale(-1 1)"/>
+      <path d="M46 40.5 43.5 50l6.5-3.5 6.5 3.5-2.5-9.5z"/>
+      <circle cx="50" cy="34" r="7.2"/>
+    </g>
+    <circle cx="50" cy="34" r="4.3" fill="none" stroke="#c98a00" stroke-width=".7"/>
+    <!-- Assyrische Hälfte: Sonne im vierzackigen Stern mit gewellten Strahlen -->
+    <g mask="url(#bk-lower)">
+      <use href="#bk-ray" transform="translate(50 106) rotate(34.2)"/>
+      <use href="#bk-ray" transform="translate(50 106) rotate(-34.2)"/>
+      <use href="#bk-ray" transform="translate(50 106) scale(-1 1) rotate(34.2)"/>
+      <use href="#bk-ray" transform="translate(50 106) scale(-1 1) rotate(-34.2)"/>
+      <path d="M50 87 54.2 101.8 69 106 54.2 110.2 50 125 45.8 110.2 31 106 45.8 101.8z" fill="#5aa9e6" stroke="#1f6fd1" stroke-width=".8" stroke-linejoin="round"/>
+      <circle cx="50" cy="106" r="6.2" fill="url(#bk-sun)" stroke="#c98a00" stroke-width=".6"/>
+    </g>
+  </g></svg>
+  </g>
+
+</g></svg>

@@ -1,0 +1,6 @@
+# Lokale Entwicklungs-Einstellungen
+.claude/
+
+# Systemdateien
+.DS_Store
+Thumbs.db
