@@ -1148,29 +1148,40 @@ function initPwa() {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch((e) => console.warn('Service Worker:', e));
   }
   const btn = $('#btn-install');
+  const ua = navigator.userAgent;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /android/i.test(ua);
+  const isMacSafari = /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua) && !isIos;
+  // Beschriftung so, wie das Gerät es selbst nennt
+  const platform = isIos ? 'ios' : isAndroid ? 'android' : isMacSafari ? 'mac' : 'desktop';
+  const LABEL = { ios: 'installIos', android: 'installAndroid', mac: 'install', desktop: 'install' };
+  const HOW = { ios: 'iosHtml', android: 'androidHtml', mac: 'macHtml', desktop: 'desktopHtml' };
+  $('#install-label').setAttribute('data-i18n', LABEL[platform]);
+  $('#install-how').setAttribute('data-i18n-html', HOW[platform]);
+  applyStatic();
   let deferred = null;
+  const show = (on) => { btn.hidden = !on || standalone; };
+  // Handy und Safari auf dem Mac: immer anbieten (notfalls mit Anleitung); sonst nur, wenn der Browser es kann
+  show(isIos || isAndroid || isMacSafari);
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferred = e;
-    btn.hidden = false;
+    show(true);
   });
   window.addEventListener('appinstalled', () => {
     deferred = null;
     btn.hidden = true;
     toast(t('installed'));
   });
-  // iOS/iPadOS kennt kein Installations-Ereignis: Anleitung anbieten
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isIos && !standalone) btn.hidden = false;
   btn.addEventListener('click', async () => {
     if (deferred) {
       deferred.prompt();
       const { outcome } = await deferred.userChoice;
       if (outcome === 'accepted') btn.hidden = true;
       deferred = null;
-    } else if (isIos) {
-      $('#dlg-ios').showModal();
+    } else {
+      $('#dlg-install').showModal();
     }
   });
   window.addEventListener('offline', () => toast(t('offline')));

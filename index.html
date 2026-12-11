@@ -23,6 +23,7 @@
       <div class="logo-fan" aria-hidden="true"></div>
       <h1 id="title" class="logo">Orlan</h1>
       <p class="tagline" data-i18n="tagline">Das Kartenspiel um die Elf</p>
+      <button id="btn-install" class="btn install-pill" hidden><span class="ico" aria-hidden="true">⤓</span><span id="install-label" data-i18n="install">App installieren</span></button>
 
       <div id="invite-panel" class="panel invite-panel" hidden>
         <h2 data-i18n="inviteTitle">Du bist an einen Tisch eingeladen</h2>
@@ -64,7 +65,6 @@
       </div>
       <div class="menu-links">
         <button class="btn btn-link" data-open="rules" data-i18n="rules">Spielregeln</button>
-        <button class="btn btn-link" id="btn-install" hidden data-i18n="install">App installieren</button>
         <label class="lang-pick"><span aria-hidden="true">🌐</span><select class="lang-select" aria-label="Sprache" data-i18n-aria-label="language"></select></label>
       </div>
     </div>
@@ -227,10 +227,10 @@
     </div>
   </dialog>
 
-  <dialog id="dlg-ios" class="dlg">
+  <dialog id="dlg-install" class="dlg">
     <div class="dlg-body">
       <h2 data-i18n="iosTitle">Orlan installieren</h2>
-      <p data-i18n-html="iosHtml">Tippe in Safari unten auf <strong>Teilen</strong> <span aria-hidden="true">⎙</span> und dann auf <strong>„Zum Home-Bildschirm“</strong>.</p>
+      <p id="install-how" data-i18n-html="iosHtml">Tippe in Safari unten auf <strong>Teilen</strong> <span aria-hidden="true">⎙</span> und dann auf <strong>„Zum Home-Bildschirm“</strong>.</p>
       <p class="muted small" data-i18n="iosNote">Danach startet Orlan wie eine App im Vollbild und funktioniert gegen den Computer auch offline.</p>
       <button class="btn btn-gold" data-close data-i18n="okay">Alles klar</button>
     </div>

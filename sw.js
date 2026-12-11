@@ -2,7 +2,7 @@
 // Strategie: App-Dateien werden beim Installieren vorgeladen. Danach kommt jede Datei
 // sofort aus dem Cache und wird im Hintergrund aktualisiert (stale-while-revalidate).
 // Beim nächsten Start ist dann die neue Version aktiv.
-const VERSION = 'orlan-v17'; // bei jeder Veröffentlichung erhöhen
+const VERSION = 'orlan-v18'; // bei jeder Veröffentlichung erhöhen
 const ASSETS = [
   './',
   './index.html',
