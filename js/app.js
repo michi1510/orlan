@@ -19,7 +19,8 @@ const prefs = Object.assign({ name: '', players: 2, level: 'normal' }, JSON.pars
 const savePrefs = () => localStorage.setItem('orlan-prefs', JSON.stringify(prefs));
 const YOU_NAMES = ['Du', 'You', 'Toi', 'أنت'];
 const isDefaultName = (name) => YOU_NAMES.includes(name);
-const myName = () => (($('#player-name').value || '').trim().slice(0, 16)) || t('you');
+// Ohne eingegebenen Namen: allein „Du“, online ein Name, der auch für die anderen am Tisch passt
+const myName = (fallback = t('you')) => (($('#player-name').value || '').trim().slice(0, 16)) || fallback;
 
 // ───────── Sitzung ─────────
 // mode: 'local' (gegen Computer), 'host' (Gastgeber online), 'guest' (Gast online)
@@ -191,7 +192,7 @@ function hostTable(resume = null) {
   S = {
     mode: 'host', code, mySeat: 0, level: resume?.level || prefs.level,
     numPlayers: resume?.numPlayers || prefs.players,
-    seats: resume?.seats || [{ kind: 'human', name: myName(), token }, null, null, null],
+    seats: resume?.seats || [{ kind: 'human', name: myName(t('hostName')), token }, null, null, null],
     started: resume?.started || false,
     state: resume?.state || null,
     net: new Net(code),
@@ -337,7 +338,7 @@ function joinTable(code) {
   sessionStorage.setItem(`orlan-joined-${code}`, '1');
   S = { mode: 'guest', code, net: new Net(code), hostPeer: null, view: null, lobby: null, mySeat: null };
   const { net } = S;
-  const hello = { token: playerToken(), name: myName() };
+  const hello = { token: playerToken(), name: myName(t('guest')) };
   net.onJoin((peerId) => { net.hello.send(hello, { target: peerId }); setNetStatus(); });
   net.lobby.onMessage((data, { peerId }) => {
     S.hostPeer = peerId; S.lobby = data; S.mySeat = data.you;
@@ -410,7 +411,7 @@ function renderLobby() {
       li.className = s ? 'filled' : '';
       const team = n === 4 ? `<span class="tag team${i % 2}">${t(i % 2 ? 'teamBlue' : 'teamRed')}</span>` : '';
       const me = (isHost && i === 0) || (!isHost && L.you === i);
-      const label = s ? `${esc(s.name)}${me && s.name !== t('you') ? ` <span class="muted small">(${t('youTag')})</span>` : ''}${i === 0 ? ` <span class="muted small">· ${t('hostTag')}</span>` : ''}${s.away ? ` <span class="muted small">· ${t('disconnected')}</span>` : ''}`
+      const label = s ? `${esc(s.name)}${me && s.name !== t('you') ? ` <span class="muted small">(${t('youTag')})</span>` : ''}${i === 0 && s.name !== t('hostName') ? ` <span class="muted small">· ${t('hostTag')}</span>` : ''}${s.away ? ` <span class="muted small">· ${t('disconnected')}</span>` : ''}`
         : `<span class="muted">${t('freeSeat')}</span>`;
       li.innerHTML = `<span class="avatar ${n === 4 && i % 2 ? 'team1' : ''}">${s ? esc(s.name[0].toUpperCase()) : '?'}</span><span class="who">${label}</span>${team}`;
       if (isHost && n === 4 && i >= 1 && i < n - 1) {
